@@ -4,6 +4,7 @@ const app = express();
 app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 app.use("/public", express.static(__dirname + "/public"));
+app.use(express.urlencoded({ extended: true }));
 
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
@@ -133,13 +134,48 @@ app.get("/keiyo_add", (req, res) => {
   res.render('db1', { data: station }); 
 });
 
+app.get("/keiyo2/create", (req, res) => {
+  res.redirect("/public/keiyo2_new.html");
+});
+
 app.get("/keiyo2", (req, res) => {
   res.render('keiyo2', { data: station2 });
 });
 
 app.get("/keiyo2/:number", (req, res) => {
   const number = Number(req.params.number);
-  res.render('keiyo2_detail', { data: station2[number] });
+  const detail = station2[number];
+  if (!detail) {
+    return res.status(404).send("指定された駅が見つかりません。");
+  }
+  res.render('keiyo2_detail', { data: detail });
+});
+
+app.post("/keiyo2", (req, res) => {
+  const { code, name, change = "", passengers, distance } = req.body;
+  if (!code || !name || !passengers || !distance) {
+    return res.status(400).send("駅コード、駅名、乗車人員、距離を入力してください。");
+  }
+  const passengerCount = Number(passengers);
+  const distanceKm = Number(distance);
+  if (!Number.isSafeInteger(passengerCount) || passengerCount < 0 ||
+      !Number.isFinite(distanceKm) || distanceKm < 0) {
+    return res.status(400).send("乗車人員には0以上の整数、距離には0以上の数値を入力してください。");
+  }
+  station2.push({
+    id: station2.length + 1, code, name, change,
+    passengers: passengerCount, distance: distanceKm
+  });
+  res.redirect(303, "/keiyo2");
+});
+
+// Delete
+app.get("/keiyo2/delete/:number", (req, res) => {
+ // 本来は削除の確認ページを表示する
+ // 本来は削除する番号が存在するか厳重にチェックする
+ // 本来ならここにDBとのやり取りが入る
+  station2.splice( req.params.number, 1 );
+  res.redirect('/keiyo2' );
 });
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
