@@ -206,7 +206,7 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 });
 
 app.get("/hyakkiyako", (req, res) => {
-  res.render("hyakkiyako", {data,hyakkiyako})
+  res.render("hyakkiyako", {data: hyakkiyako});
 })
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
