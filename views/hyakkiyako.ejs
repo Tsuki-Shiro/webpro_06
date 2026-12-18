@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>百鬼夜行シリーズ一覧</title>
+</head>
+<body>
+  <h1>百鬼夜行シリーズ一覧</h1>
+
+  <h2>本編</h2>
+  <ul>
+    <%for(let i=0; i< data.length; i++) { %>
+      <% if (data[i].category === "本編") { %>
+        <li><%= data[i].title %></li>
+      <% } %>
+    <% } %>
+  </ul>
+
+  <h2>番外編</h2>
+  <ul>
+    <% for (let i=0; i< data.length; i++) { %>
+      <% if (data[i].category === "番外編") { %>
+        <li><%= data[i].title %></li>
+      <% } %>
+    <% } %>
+  </ul>
+</body>
+</html>
