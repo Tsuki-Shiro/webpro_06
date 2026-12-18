@@ -25,6 +25,25 @@ let station2 = [
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
 
+let hyakkiyako = [
+  { id: 1, category: "本編", title: "姑獲鳥の夏" },
+  { id: 2, category: "本編", title: "魍魎の匣" },
+  { id: 3, category: "本編", title: "狂骨の夢" },
+  { id: 4, category: "本編", title: "鉄鼠の檻" },
+  { id: 5, category: "本編", title: "絡新婦の理" },
+  { id: 6, category: "本編", title: "塗仏の宴 宴の支度" },
+  { id: 7, category: "本編", title: "塗仏の宴 宴の始末" },
+  { id: 8, category: "本編", title: "陰摩羅鬼の瑕" },
+  { id: 9, category: "本編", title: "邪魅の雫" },
+  { id: 10, category: "本編", title: "鵺の碑" },
+  { id: 11, category: "番外編", title: "百鬼夜行ー陰" },
+  { id: 12, category: "番外編", title: "百鬼夜行ー陽" },
+  { id: 13, category: "番外編", title: "百鬼夜行ー雲" },
+  { id: 14, category: "番外編", title: "百鬼夜行ー風" },
+  { id: 15, category: "番外編", title: "百鬼夜行ー月" },
+];
+
+
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
   const message2 = "Bon jour";
@@ -185,5 +204,9 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 
   res.render("keiyo2_edit", { data: detail, number: number });
 });
+
+app.get("/hyakkiyako", (req, res) => {
+  res.render("hyakkiyako", {data,hyakkiyako})
+})
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
