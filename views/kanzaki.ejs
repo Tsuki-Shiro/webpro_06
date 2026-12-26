@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>カンザキイオリの小説</title>
+</head>
+<body>
+  <h1>カンザキイオリの小説一覧</h1>
+  <p><a href="/kanzaki/create">新規追加</a></p>
+
+  <h2>単行本</h2>
+  <ul>
+    <% for (let i = 0; i < data.length; i++) { %>
+      <% if (data[i].edition === "単行本") { %>
+        <li><a href="/kanzaki/<%= i %>"><%= data[i].title %></a></li>
+      <% } %>
+    <% } %>
+  </ul>
+
+  <h2>文庫版</h2>
+  <ul>
+    <% for (let i = 0; i < data.length; i++) { %>
+      <% if (data[i].edition === "文庫版") { %>
+        <li><a href="/kanzaki/<%= i %>"><%= data[i].title %></a></li>
+      <% } %>
+    <% } %>
+  </ul>
+  <h2>限定版</h2>
+  <ul>
+    <% for (let i = 0; i < data.length; i++) { %>
+      <% if (data[i].edition === "限定版") { %>
+        <li><a href="/kanzaki/<%= i %>"><%= data[i].title %></a></li>
+      <% } %>
+    <% } %>
+</body>
+</html>
