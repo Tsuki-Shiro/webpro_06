@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.title %> の編集</title>
+</head>
+<body>
+  <h1>作品の編集</h1>
+  <form action="/hyakkiyako/update/<%= number %>" method="POST">
+    <p>
+      <label for="category">区分：</label>
+      <select name="category" id="category" required>
+        <option value="本編" <%= data.category === "本編" ? "selected" : "" %>>本編</option>
+        <option value="番外編" <%= data.category === "番外編" ? "selected" : "" %>>番外編</option>
+      </select>
+    </p>
+    <p>
+      <label for="title">タイトル：</label>
+      <input type="text" name="title" id="title" value="<%= data.title %>" required>
+    </p>
+    <p>
+      <label for="summary">あらすじ：</label><br>
+      <textarea name="summary" id="summary" rows="5" cols="50" required><%= data.summary %></textarea>
+    </p>
+    <p>
+      <button type="submit">更新</button>
+    </p>
+  </form>
+  <p><a href="/hyakkiyako/<%= number %>">詳細に戻る</a></p>
+  <p><a href="/hyakkiyako">一覧に戻る</a></p>
+</body>
+</html>

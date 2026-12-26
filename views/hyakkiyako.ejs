@@ -6,23 +6,22 @@
 </head>
 <body>
   <h1>百鬼夜行シリーズ一覧</h1>
+  <p><a href="/hyakkiyako/create">新規追加</a></p>
 
   <h2>本編</h2>
   <ul>
-    <%for(let i=0; i< data.length; i++) { %>
+    <% for (let i = 0; i < data.length; i++) { %>
       <% if (data[i].category === "本編") { %>
-        <li>
-            <a><a href="/hyakkiyako/<%= i %>"><%= data[i].title %></a>
-        </li>
+        <li><a href="/hyakkiyako/<%= i %>"><%= data[i].title %></a></li>
       <% } %>
     <% } %>
   </ul>
 
   <h2>番外編</h2>
   <ul>
-    <% for (let i=0; i< data.length; i++) { %>
+    <% for (let i = 0; i < data.length; i++) { %>
       <% if (data[i].category === "番外編") { %>
-        <li><%= data[i].title %></li>
+        <li><a href="/hyakkiyako/<%= i %>"><%= data[i].title %></a></li>
       <% } %>
     <% } %>
   </ul>
