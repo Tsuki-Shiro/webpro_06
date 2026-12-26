@@ -234,8 +234,6 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   res.render("keiyo2_edit", { data: detail, number: number });
 });
 
-
-
 app.get("/hyakkiyako", (req, res) => {
   res.render("hyakkiyako", { data: hyakkiyako });
 });
@@ -374,5 +372,73 @@ app.get("/chibatech/delete/:number", (req, res) => {
   res.redirect("/chibatech");
 });
 
+app.get("/kanzaki", (req, res) => {
+  res.render("kanzaki", { data: kanzaki });
+});
+
+app.get("/kanzaki/create", (req, res) => {
+  res.redirect("/public/kanzaki_new.html");
+});
+
+app.post("/kanzaki", (req, res) => {
+  const { edition, title, summary } = req.body;
+  if (!edition || !title || !summary) {
+    return res.status(400).send("区分、タイトル、あらすじを入力してください。");
+  }
+  const maxId = kanzaki.reduce((max, item) => Math.max(max, item.id), 0);
+  kanzaki.push({
+    id: maxId + 1,
+    edition,
+    title,
+    summary,
+  });
+  res.redirect(303, "/kanzaki");
+});
+
+app.get("/kanzaki/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = kanzaki[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  res.render("kanzaki_edit", { data: detail, number: number });
+});
+
+app.post("/kanzaki/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = kanzaki[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  const { edition, title, summary } = req.body;
+  if (!edition || !title || !summary) {
+    return res.status(400).send("区分、タイトル、あらすじを入力してください。");
+  }
+  kanzaki[number] = {
+    id: detail.id,
+    edition,
+    title,
+    summary,
+  };
+  res.redirect(303, "/kanzaki");
+});
+
+app.get("/kanzaki/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (!kanzaki[number]) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  kanzaki.splice(number, 1);
+  res.redirect("/kanzaki");
+});
+
+app.get("/kanzaki/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = kanzaki[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  res.render("kanzaki_detail", { data: detail, number: number });
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
