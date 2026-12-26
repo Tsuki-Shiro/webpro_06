@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title><%= data.department %> の編集</title>
+</head>
+<body>
+  <h1>学部学科の編集</h1>
+  <form action="/chibatech/update/<%= number %>" method="POST">
+    <p>
+      <label for="faculty">学部名：</label>
+      <input type="text" name="faculty" id="faculty" value="<%= data.faculty %>" required>
+    </p>
+    <p>
+      <label for="department">学科名：</label>
+      <input type="text" name="department" id="department" value="<%= data.department %>" required>
+    </p>
+    <p>
+      <label for="description">説明文：</label><br>
+      <textarea name="description" id="description" rows="5" cols="50" required><%= data.description %></textarea>
+    </p>
+    <p>
+      <button type="submit">更新</button>
+    </p>
+  </form>
+  <p><a href="/chibatech/<%= number %>">詳細に戻る</a></p>
+  <p><a href="/chibatech">一覧に戻る</a></p>
+</body>
+</html>
