@@ -43,6 +43,20 @@ let hyakkiyako = [
   { id: 15, category: "番外編", title: "百鬼夜行ー月" },
 ];
 
+let summary_hyakki = [
+  { id: 1, category: "本編", title: "姑獲鳥の夏", summary: "20ヶ月も子供を身ごもり続ける女の謎と、密室から消えた夫を追う。" },
+  { id: 2, category: "本編", title: "魍魎の匣", summary: "美少女バラバラ殺人事件と、巨大な「匣」のような建物にまつわる事件が交錯する。" },
+  { id: 3, category: "本編", title: "狂骨の夢", summary: "何度も夫を殺したと語る女と、白骨や夢にまつわる不可解な事件の謎を追う。" },
+  { id: 4, category: "本編", title: "鉄鼠の檻", summary: "箱根の山中にある謎の禅寺で、僧侶が次々と殺害される事件が発生する。" },
+  { id: 5, category: "本編", title: "絡新婦の理", summary: "女学校で起こる怪事件と連続殺人事件が、蜘蛛の巣のように複雑に絡み合う。" },
+  { id: 6, category: "本編", title: "塗仏の宴 宴の支度", summary: "忽然と消えた伊豆の村の謎を巡り、怪しげな宗教団体や様々な人物が動き始める。" },
+  { id: 7, category: "本編", title: "塗仏の宴 宴の始末", summary: "15年前の村の事件を巡る謀略が明らかになり、京極堂は一連の事件の背後に潜む人物と対峙する。" },
+  { id: 8, category: "本編", title: "陰摩羅鬼の瑕", summary: "白樺湖畔の洋館で、伯爵に嫁いだ花嫁が婚礼の夜に次々と命を落とす謎を追う。" },
+  { id: 9, category: "本編", title: "邪魅の雫", summary: "各地で発生する毒殺事件と、被害者たちと榎木津礼二郎の意外な関係を巡る謎を追う。" },
+  { id: 10, category: "本編", title: "鵼の碑", summary: "日光を舞台に、殺人の記憶を持つ娘、消えた死体、発掘された古文書など、様々な怪異が交錯する。" },
+];
+
+
 
 app.get("/hello1", (req, res) => {
   const message1 = "Hello world";
@@ -207,6 +221,16 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 
 app.get("/hyakkiyako", (req, res) => {
   res.render("hyakkiyako", {data: hyakkiyako});
-})
+});
+
+app.get("/hyakkiyako/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = summary_hyakki[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  res.render("hyakkiyako_detail", { data: detail });
+});
+
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
