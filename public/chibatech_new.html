@@ -7,25 +7,23 @@
 <body>
   <h1>学部学科 新規追加</h1>
   <form action="/chibatech" method="POST">
+
     <p>
-      <label for="category">区分：</label>
-      <select name="category" id="category" required>
-        <option value="本編">本編</option>
-        <option value="番外編">番外編</option>
-      </select>
+      <label for="faculty">学部名：</label>
+      <input type="text" name="faculty" id="faculty" required>
     </p>
     <p>
-      <label for="title">タイトル：</label>
-      <input type="text" name="title" id="title" required>
+      <label for="department">学科名：</label>
+      <input type="text" name="department" id="department" required>
     </p>
     <p>
-      <label for="summary">あらすじ：</label><br>
-      <textarea name="summary" id="summary" rows="5" cols="50" required></textarea>
+      <label for="description">説明文：</label><br>
+      <textarea name="description" id="description" rows="5" cols="50" required></textarea>
     </p>
     <p>
       <button type="submit">登録</button>
     </p>
   </form>
-  <p><a href="/hyakkiyako">一覧に戻る</a></p>
+  <p><a href="/chibatech">一覧に戻る</a></p>
 </body>
 </html>
