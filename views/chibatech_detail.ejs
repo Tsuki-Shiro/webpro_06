@@ -7,7 +7,12 @@
 <body>
   <p><%= data.faculty %></p>
   <h1><%= data.department %></h1>
-  <p><%= data.description %></p>
+  <p><%= data.description %></p>  
+  <p>
+  <a href="/chibatech/edit/<%= number %>">編集</a> |
+  <a href="/chibatech/delete/<%= number %>" onclick="return confirm('本当に削除しますか？');">削除</a>
+  </p>
+
   <p><a href="/chibatech">一覧に戻る</a></p>
 </body>
 </html>
