@@ -26,24 +26,6 @@ let station2 = [
 ];
 
 let hyakkiyako = [
-  { id: 1, category: "本編", title: "姑獲鳥の夏" },
-  { id: 2, category: "本編", title: "魍魎の匣" },
-  { id: 3, category: "本編", title: "狂骨の夢" },
-  { id: 4, category: "本編", title: "鉄鼠の檻" },
-  { id: 5, category: "本編", title: "絡新婦の理" },
-  { id: 6, category: "本編", title: "塗仏の宴 宴の支度" },
-  { id: 7, category: "本編", title: "塗仏の宴 宴の始末" },
-  { id: 8, category: "本編", title: "陰摩羅鬼の瑕" },
-  { id: 9, category: "本編", title: "邪魅の雫" },
-  { id: 10, category: "本編", title: "鵺の碑" },
-  { id: 11, category: "番外編", title: "百鬼夜行ー陰" },
-  { id: 12, category: "番外編", title: "百鬼夜行ー陽" },
-  { id: 13, category: "番外編", title: "百鬼夜行ー雲" },
-  { id: 14, category: "番外編", title: "百鬼夜行ー風" },
-  { id: 15, category: "番外編", title: "百鬼夜行ー月" },
-];
-
-let summary_hyakki = [
   { id: 1, category: "本編", title: "姑獲鳥の夏", summary: "20ヶ月も子供を身ごもり続ける女の謎と、密室から消えた夫を追う。" },
   { id: 2, category: "本編", title: "魍魎の匣", summary: "美少女バラバラ殺人事件と、巨大な「匣」のような建物にまつわる事件が交錯する。" },
   { id: 3, category: "本編", title: "狂骨の夢", summary: "何度も夫を殺したと語る女と、白骨や夢にまつわる不可解な事件の謎を追う。" },
@@ -59,7 +41,6 @@ let summary_hyakki = [
   { id: 13, category: "番外編", title: "百鬼夜行ー雲", summary: "本編と世界観を共有し、登場人物たちの周辺で起こる怪異を描いた外伝。" },
   { id: 14, category: "番外編", title: "百鬼夜行ー風", summary: "型破りな探偵・榎木津礼二郎らを中心に展開するスピンオフ作品。" },
   { id: 15, category: "番外編", title: "百鬼夜行ー月", summary: "百鬼夜行シリーズに関連する外伝・番外編作品。" },
-
 ];
 
 
@@ -226,16 +207,72 @@ app.get("/keiyo2/edit/:number", (req, res) => {
 });
 
 app.get("/hyakkiyako", (req, res) => {
-  res.render("hyakkiyako", {data: hyakkiyako});
+  res.render("hyakkiyako", { data: hyakkiyako });
+});
+
+app.get("/hyakkiyako/create", (req, res) => {
+  res.redirect("/public/hyakkiyako_new.html");
+});
+
+app.post("/hyakkiyako", (req, res) => {
+  const { category, title, summary } = req.body;
+  if (!category || !title || !summary) {
+    return res.status(400).send("区分、タイトル、あらすじを入力してください。");
+  }
+  const maxId = hyakkiyako.reduce((max, item) => Math.max(max, item.id), 0);
+  hyakkiyako.push({
+    id: maxId + 1,
+    category,
+    title,
+    summary,
+  });
+  res.redirect(303, "/hyakkiyako");
+});
+
+app.get("/hyakkiyako/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = hyakkiyako[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  res.render("hyakkiyako_edit", { data: detail, number: number });
+});
+
+app.post("/hyakkiyako/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = hyakkiyako[number];
+  if (!detail) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  const { category, title, summary } = req.body;
+  if (!category || !title || !summary) {
+    return res.status(400).send("区分、タイトル、あらすじを入力してください。");
+  }
+  hyakkiyako[number] = {
+    id: detail.id,
+    category,
+    title,
+    summary,
+  };
+  res.redirect(303, "/hyakkiyako");
+});
+
+app.get("/hyakkiyako/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (!hyakkiyako[number]) {
+    return res.status(404).send("指定された作品が見つかりません。");
+  }
+  hyakkiyako.splice(number, 1);
+  res.redirect("/hyakkiyako");
 });
 
 app.get("/hyakkiyako/:number", (req, res) => {
   const number = Number(req.params.number);
-  const detail = summary_hyakki[number];
+  const detail = hyakkiyako[number];
   if (!detail) {
     return res.status(404).send("指定された作品が見つかりません。");
   }
-  res.render("hyakkiyako_detail", { data: detail });
+  res.render("hyakkiyako_detail", { data: detail, number: number });
 });
 
 
