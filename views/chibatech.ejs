@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>千葉工大学部学科一覧</title>
+</head>
+<body>
+  <h1>千葉工大学部学科一覧</h1>
+  <p><a href="/chibatech/create">新規追加</a></p>
+
+  <% const faculties = ["工学部", "創造工学部", "先進工学部", "情報変革科学部", "未来変革科学部"]; %>
+  <% for (let f of faculties) { %>
+    <h2><%= f %></h2>
+    <ul>
+      <% for (let i = 0; i < data.length; i++) { %>
+        <% if (data[i].faculty === f) { %>
+          <li><a href="/chibatech/<%= i %>"><%= data[i].department %></a></li>
+        <% } %>
+      <% } %>
+    </ul>
+  <% } %>
+</body>
+</html>

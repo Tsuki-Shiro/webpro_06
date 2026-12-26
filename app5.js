@@ -224,6 +224,8 @@ app.get("/keiyo2/edit/:number", (req, res) => {
   res.render("keiyo2_edit", { data: detail, number: number });
 });
 
+
+
 app.get("/hyakkiyako", (req, res) => {
   res.render("hyakkiyako", { data: hyakkiyako });
 });
@@ -293,5 +295,12 @@ app.get("/hyakkiyako/:number", (req, res) => {
   res.render("hyakkiyako_detail", { data: detail, number: number });
 });
 
+app.get("/chibatech", (req, res) => {
+  res.render("chibatech", { data: chibatech });
+});
+
+app.get("/chibatech/create", (req, res) => {
+  res.redirect("/public/chibatech_new.html");
+});
 
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
