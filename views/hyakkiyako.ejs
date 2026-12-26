@@ -11,7 +11,9 @@
   <ul>
     <%for(let i=0; i< data.length; i++) { %>
       <% if (data[i].category === "本編") { %>
-        <li><%= data[i].title %></li>
+        <li>
+            <a><a href="/hyakkiyako/<%= i %>"><%= data[i].title %></a>
+        </li>
       <% } %>
     <% } %>
   </ul>
