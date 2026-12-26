@@ -303,4 +303,66 @@ app.get("/chibatech/create", (req, res) => {
   res.redirect("/public/chibatech_new.html");
 });
 
+app.get("/chibatech/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = chibatech[number];
+  if (!detail) {
+    return res.status(404).send("指定された学科が見つかりません。");
+  }
+  res.render("chibatech_detail", { data: detail, number: number });
+});
+
+app.post("/chibatech", (req, res) => {
+  const { faculty, department, description } = req.body;
+  if (!faculty || !department || !description) {
+    return res.status(400).send("学部名、学科名、説明文を入力してください。");
+  }
+  const maxId = chibatech.reduce((max, item) => Math.max(max, item.id), 0);
+  chibatech.push({
+    id: maxId + 1,
+    faculty,
+    department,
+    description,
+  });
+  res.redirect(303, "/chibatech");
+});
+
+app.get("/chibatech/edit/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = chibatech[number];
+  if (!detail) {
+    return res.status(404).send("指定された学科が見つかりません。");
+  }
+  res.render("chibatech_edit", { data: detail, number: number });
+});
+
+app.post("/chibatech/update/:number", (req, res) => {
+  const number = Number(req.params.number);
+  const detail = chibatech[number];
+  if (!detail) {
+    return res.status(404).send("指定された学科が見つかりません。");
+  }
+  const { faculty, department, description } = req.body;
+  if (!faculty || !department || !description) {
+    return res.status(400).send("学部名、学科名、説明文を入力してください。");
+  }
+  chibatech[number] = {
+    id: detail.id,
+    faculty,
+    department,
+    description,
+  };
+  res.redirect(303, "/chibatech");
+});
+
+app.get("/chibatech/delete/:number", (req, res) => {
+  const number = Number(req.params.number);
+  if (!chibatech[number]) {
+    return res.status(404).send("指定された学科が見つかりません。");
+  }
+  chibatech.splice(number, 1);
+  res.redirect("/chibatech");
+});
+
+
 app.listen(8080, () => console.log("Example app listening on port 8080!"));
