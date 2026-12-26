@@ -43,6 +43,24 @@ let hyakkiyako = [
   { id: 15, category: "番外編", title: "百鬼夜行ー月", summary: "百鬼夜行シリーズに関連する外伝・番外編作品。" },
 ];
 
+let chibatech = [
+  { id: 1, faculty: "工学部", department: "機械工学科", description: "材料力学・熱力学・流体力学・機械設計などの機械工学の基礎を学び、創造的なものづくりの力を身につける。" },
+  { id: 2, faculty: "工学部", department: "電気電子工学科", description: "電気エネルギーの発生・輸送・制御や、電子デバイス・計測・制御などの技術を学ぶ。" },
+  { id: 3, faculty: "工学部", department: "情報通信システム工学科", description: "通信に用いられる電子回路などのハードウェアから、コンピュータ・ネットワークのソフトウェアまでを一貫して学ぶ。" },
+  { id: 4, faculty: "工学部", department: "応用化学科", description: "有機・無機・物理・分析化学などの基礎と実験を通して、機能性材料や環境分野に貢献する化学技術を学ぶ。" },
+  { id: 5, faculty: "創造工学部", department: "建築学科", description: "建築設計や耐震構造、まちづくりなど、自然科学から文化・芸術までを踏まえた建築を学ぶ。" },
+  { id: 6, faculty: "創造工学部", department: "都市環境工学科", description: "都市計画・環境工学・力学・測量などを通して、安全で快適な社会インフラやまちづくりを学ぶ。" },
+  { id: 7, faculty: "創造工学部", department: "デザイン科学科", description: "フィールドワークやデジタルファブリケーションを通して、課題発見から解決策をカタチにするデザイン力を養う。" },
+  { id: 8, faculty: "先進工学部", department: "未来ロボティクス学科", description: "機械・電気・情報から心理学・認知科学まで幅広く学び、ロボット開発の実践力を修得する。" },
+  { id: 9, faculty: "先進工学部", department: "生命科学科", description: "タンパク質や分子の解析、バイオテクノロジーなど、生命の仕組みとその応用技術を学ぶ。" },
+  { id: 10, faculty: "先進工学部", department: "知能メディア工学科", description: "音・画像信号処理、データ解析、情報デザインなど、人と情報をつなぐメディア技術を学ぶ。" },
+  { id: 11, faculty: "情報変革科学部", department: "情報工学科", description: "メディア・通信・計算技術を組み合わせ、高度情報化社会をリードする情報工学技術を学ぶ。" },
+  { id: 12, faculty: "情報変革科学部", department: "認知情報科学科", description: "人の知覚や思考を解明する認知科学を土台に、AIやXRなど人に優しい情報技術を学ぶ。" },
+  { id: 13, faculty: "情報変革科学部", department: "高度応用情報科学科", description: "データサイエンス、サイバーセキュリティ、機械学習、IoTなど、情報技術の幅広い応用分野を横断的に学ぶ。" },
+  { id: 14, faculty: "未来変革科学部", department: "デジタル変革科学科", description: "デジタル技術を活用し、社会やビジネスの仕組みを変革するための知識と実践力を学ぶ。" },
+  { id: 15, faculty: "未来変革科学部", department: "経営デザイン科学科", description: "経営の視点とデザインの思考を組み合わせ、新しい価値や事業を生み出す力を身につける。" },
+];
+
 
 
 app.get("/hello1", (req, res) => {
